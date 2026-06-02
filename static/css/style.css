@@ -1,0 +1,35 @@
+body{
+background:#f5f7fa;
+font-family:Arial,sans-serif;
+}
+
+.hero{
+padding:120px 20px;
+background:linear-gradient(
+135deg,
+#2563eb,
+#7c3aed
+);
+color:white;
+text-align:center;
+}
+
+.hero h1{
+font-size:3rem;
+font-weight:bold;
+}
+
+.hero p{
+font-size:1.2rem;
+margin:20px 0;
+}
+
+.card{
+border:none;
+border-radius:15px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}

@@ -1,0 +1,8 @@
+venv/
+**pycache**/
+database.db
+generated/pdfs/
+static/uploads/
+*.pyc
+.DS_Store
+.env

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Resume Builder</h1>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter Your Name"
+            required
+        >
+
+        <textarea
+            name="skills"
+            placeholder="Enter Your Skills"
+            required
+        ></textarea>
+
+        <textarea
+            name="education"
+            placeholder="Enter Your Education"
+            required
+        ></textarea>
+
+        <textarea
+            name="projects"
+            placeholder="Enter Your Projects"
+            required
+        ></textarea>
+
+        <button type="submit">
+            Generate Resume
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
