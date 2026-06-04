@@ -7,6 +7,11 @@ from pdf_generator import create_pdf, create_cover_letter_pdf
 
 app = Flask(__name__)
 
+# Create folders automatically
+os.makedirs("generated", exist_ok=True)
+os.makedirs("generated/pdfs", exist_ok=True)
+os.makedirs("static/uploads", exist_ok=True)
+
 create_database()
 
 
@@ -212,11 +217,15 @@ Projects:
                 photo_filename
             )
 
-        create_pdf(
-            "generated/pdfs/resume.pdf",
-            resume,
-            photo_path
-        )
+        try:
+            create_pdf(
+        "generated/pdfs/resume.pdf",
+        resume,
+        photo_path
+    )
+        except Exception as e:
+            print("PDF ERROR:", e)
+            raise
 
         conn = sqlite3.connect("database.db")
         cursor = conn.cursor()

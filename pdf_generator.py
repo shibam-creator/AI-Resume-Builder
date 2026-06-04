@@ -1,7 +1,15 @@
+import os
 from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
+from reportlab.lib.pagesizes import letter
+
 
 def create_pdf(filename, resume_text, photo_path=None):
+
+    # Create folder if filename contains a folder path
+    folder = os.path.dirname(filename)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
 
     pdf = canvas.Canvas(filename)
 
@@ -25,11 +33,14 @@ def create_pdf(filename, resume_text, photo_path=None):
         y -= 20
 
     pdf.save()
-from reportlab.lib.pagesizes import letter
-from reportlab.pdfgen import canvas
 
 
 def create_cover_letter_pdf(filepath, content):
+
+    # Create folder if filepath contains a folder path
+    folder = os.path.dirname(filepath)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
 
     c = canvas.Canvas(filepath, pagesize=letter)
 
