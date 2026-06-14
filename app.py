@@ -25,7 +25,7 @@ def cover_letter():
 
     if request.method == "POST":
 
-        name = request.form.get("name")
+        name = request.form.get("name").strip().upper()
         company = request.form.get("company")
         position = request.form.get("position")
         skills = request.form.get("skills")
@@ -67,12 +67,16 @@ def dashboard():
         email = request.form.get("email")
         phone = request.form.get("phone")
         linkedin = request.form.get("linkedin")
-
+        github = request.form.get("github")
+        summary = request.form.get("summary")
+        certifications = request.form.get("certifications")
+        experience = request.form.get("experience")
         skills = request.form.get("skills")
         education = request.form.get("education")
         projects = request.form.get("projects")
 
         template = request.form.get("template")
+        print("SELECTED TEMPLATE =", template)
         photo = request.files.get("photo")
 
         if photo and photo.filename:
@@ -91,13 +95,16 @@ def dashboard():
         if template == "modern":
 
             resume = f"""
-MODERN TEMPLATE
-
-{name.upper()}
+    {name.upper()}
 
 Email: {email}
 Phone: {phone}
 LinkedIn: {linkedin}
+GitHub: {github}
+
+PROFESSIONAL SUMMARY
+
+{summary}
 
 TECHNICAL SKILLS
 
@@ -110,6 +117,14 @@ EDUCATION
 PROJECTS
 
 {projects}
+
+CERTIFICATIONS
+
+{certifications}
+
+INTERNSHIP / EXPERIENCE
+
+{experience}
 """
 
         elif template == "ats":
@@ -233,8 +248,8 @@ Projects:
         cursor.execute(
             """
             INSERT INTO resumes
-            (name, email, phone, linkedin, skills, education, projects)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+(name, email, phone, linkedin, skills, education, projects)
+VALUES (?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 name,
@@ -262,18 +277,82 @@ def portfolio():
 
     if request.method == "POST":
 
+        name = request.form.get("name")
+        about = request.form.get("about")
+        skills = request.form.get("skills")
+        projects = request.form.get("projects")
+        github = request.form.get("github")
+        linkedin = request.form.get("linkedin")
+
+        slug = name.lower().replace(" ", "-")
+
+        conn = sqlite3.connect("database.db")
+        cursor = conn.cursor()
+
+        cursor.execute("""
+        INSERT OR REPLACE INTO portfolios
+        (slug, name, about, skills, projects, github, linkedin)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            slug,
+            name,
+            about,
+            skills,
+            projects,
+            github,
+            linkedin
+        ))
+
+        conn.commit()
+        conn.close()
+
         portfolio_data = {
-            "name": request.form.get("name"),
-            "about": request.form.get("about"),
-            "skills": request.form.get("skills"),
-            "projects": request.form.get("projects"),
-            "github": request.form.get("github"),
-            "linkedin": request.form.get("linkedin")
+            "name": name,
+            "about": about,
+            "skills": skills,
+            "projects": projects,
+            "github": github,
+            "linkedin": linkedin,
+            "slug": slug
         }
 
     return render_template(
         "portfolio.html",
         portfolio=portfolio_data
+    )
+@app.route("/portfolio/<slug>")
+def portfolio_page(slug):
+
+    conn = sqlite3.connect("database.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        SELECT name, about, skills, projects, github, linkedin
+        FROM portfolios
+        WHERE slug = ?
+        """,
+        (slug,)
+    )
+
+    portfolio = cursor.fetchone()
+
+    conn.close()
+
+    if not portfolio:
+        return "Portfolio Not Found"
+
+    return render_template(
+        "portfolio_view.html",
+        portfolio={
+            "name": portfolio[0],
+            "about": portfolio[1],
+            "skills": portfolio[2],
+            "projects": portfolio[3],
+            "github": portfolio[4],
+            "linkedin": portfolio[5]
+        }
     )
 @app.route("/download")
 def download():

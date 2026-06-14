@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ portfolio.name }} Portfolio</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+<div class="card shadow p-5">
+
+<h1>{{ portfolio.name }}</h1>
+
+<hr>
+
+<h3>About Me</h3>
+<p>{{ portfolio.about }}</p>
+
+<h3>Skills</h3>
+<p>{{ portfolio.skills }}</p>
+
+<h3>Projects</h3>
+<p>{{ portfolio.projects }}</p>
+
+<h3>GitHub</h3>
+
+<a href="{{ portfolio.github }}"
+target="_blank"
+class="btn btn-dark">
+Visit GitHub
+</a>
+
+<br><br>
+
+<h3>LinkedIn</h3>
+
+<a href="{{ portfolio.linkedin }}"
+target="_blank"
+class="btn btn-primary">
+Visit LinkedIn
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

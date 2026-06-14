@@ -112,165 +112,111 @@ Resume Builder
 <form method="POST" enctype="multipart/form-data">
 
 <div class="mb-3">
-
-<label class="form-label">
-Full Name
-</label>
-
-<input
-type="text"
-name="name"
-class="form-control"
-placeholder="Enter Full Name"
-required>
-
+<label class="form-label">Full Name</label>
+<input type="text" name="name" class="form-control" placeholder="Enter Full Name" required>
 </div>
 
 <div class="mb-3">
-
-<label class="form-label">
-Email
-</label>
-
-<input
-type="email"
-name="email"
-class="form-control"
-placeholder="Enter Email"
-required>
-
+<label class="form-label">Email</label>
+<input type="email" name="email" class="form-control" placeholder="Enter Email" required>
 </div>
 
 <div class="mb-3">
-
-<label class="form-label">
-Phone
-</label>
-
-<input
-type="text"
-name="phone"
-class="form-control"
-placeholder="Enter Phone Number"
-required>
-
+<label class="form-label">Phone Number</label>
+<input type="text" name="phone" class="form-control" placeholder="Enter Phone Number" required>
 </div>
 
 <div class="mb-3">
-
-<label class="form-label">
-LinkedIn
-</label>
-
-<input
-type="text"
-name="linkedin"
-class="form-control"
-placeholder="LinkedIn Profile URL">
-
+<label class="form-label">LinkedIn URL</label>
+<input type="text" name="linkedin" class="form-control"
+placeholder="https://linkedin.com/in/yourprofile">
 </div>
 
 <div class="mb-3">
+<label class="form-label">GitHub URL</label>
+<input type="text" name="github" class="form-control"
+placeholder="https://github.com/yourusername">
+</div>
 
-<label class="form-label">
-Profile Photo
-</label>
+<div class="mb-3">
+<label class="form-label">Professional Summary</label>
+<textarea
+name="summary"
+class="form-control"
+rows="4"
+placeholder="Write a professional summary"></textarea>
+</div>
 
+<div class="mb-3">
+<label class="form-label">Profile Photo (Optional)</label>
 <input
 type="file"
 name="photo"
 class="form-control"
 accept="image/*">
-
 </div>
 
 <div class="mb-3">
-
-<label class="form-label">
-Skills
-</label>
-
+<label class="form-label">Technical Skills</label>
 <textarea
 name="skills"
 class="form-control"
 rows="4"
-placeholder="Python,Java, Flask, SQL, HTML"
+placeholder="Python, Flask, HTML, CSS, JavaScript, SQL, Git, GitHub"
 required></textarea>
-
 </div>
 
 <div class="mb-3">
-
-<label class="form-label">
-Education
-</label>
-
+<label class="form-label">Education</label>
 <textarea
 name="education"
 class="form-control"
 rows="4"
-placeholder="University details"
+placeholder="B.Tech Computer Science Engineering, College Name"
 required></textarea>
-
 </div>
 
 <div class="mb-3">
-
-<label class="form-label">
-Projects
-</label>
-
+<label class="form-label">Projects</label>
 <textarea
 name="projects"
 class="form-control"
-rows="4"
-placeholder="Describe your projects"
+rows="5"
+placeholder="AI Resume Builder Pro, Portfolio Generator..."
 required></textarea>
-
 </div>
+
 <div class="mb-3">
-
-<label class="form-label">
-Projects
-</label>
-
+<label class="form-label">Certifications</label>
 <textarea
-name="projects"
+name="certifications"
+class="form-control"
+rows="3"
+placeholder="Java Development Internship - Pinnacle Labs"></textarea>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Internship / Experience</label>
+<textarea
+name="experience"
 class="form-control"
 rows="4"
-placeholder="Describe your projects"
-required></textarea>
-
+placeholder="Java Development Intern - Pinnacle Labs"></textarea>
 </div>
 
 <div class="mb-3">
-
-<label class="form-label">
-Resume Template
-</label>
+<label class="form-label">Resume Template</label>
 
 <select
 name="template"
 class="form-select">
 
-<option value="modern">
-Modern Template
-</option>
-
-<option value="ats">
-ATS Friendly
-</option>
-
-<option value="google">
-Google Style
-</option>
-
-<option value="microsoft">
-Microsoft Style
-</option>
+<option value="modern">Modern Template</option>
+<option value="ats">ATS Friendly</option>
+<option value="google">Google Style</option>
+<option value="microsoft">Microsoft Style</option>
 
 </select>
-
 </div>
 
 <button
@@ -280,7 +226,6 @@ class="btn btn-primary generate-btn w-100">
 🚀 Generate Resume
 
 </button>
-
 
 </form>
 

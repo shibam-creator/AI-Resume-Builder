@@ -101,23 +101,88 @@ Generate Portfolio
 <hr>
 
 {% if portfolio %}
+<div class="alert alert-success">
 
-<h3>{{ portfolio.name }}</h3>
+<strong>Portfolio Link:</strong>
 
-<h5>About Me</h5>
-<p>{{ portfolio.about }}</p>
+<br>
+
+<a href="{{ url_for('portfolio_page', slug=portfolio.slug) }}"
+target="_blank">
+
+{{ request.host_url }}portfolio/{{ portfolio.slug }}
+
+</a>
+
+</div>
+
+<div class="text-center mb-4">
+
+<h2 class="fw-bold">
+{{ portfolio.name }}
+</h2>
+
+<p class="text-muted">
+Aspiring Software Developer | Web Developer | Computer Science Student
+</p>
+
+</div>
+
+<h5>👨‍💻 About Me</h5>
+
+<div class="card mb-3">
+<div class="card-body">
+
+{{ portfolio.about }}
+
+</div>
+</div>
 
 <h5>Skills</h5>
-<p>{{ portfolio.skills }}</p>
+<div class="alert alert-success">
+{{ portfolio.skills }}
+</div>
 
 <h5>Projects</h5>
-<p>{{ portfolio.projects }}</p>
+<div class="card border-primary mb-3">
+<div class="card-body">
+
+<h6 class="card-title">
+Project Details
+</h6>
+
+<p class="card-text">
+{{ portfolio.projects }}
+</p>
+
+</div>
+</div>
+
 
 <h5>GitHub</h5>
-<p>{{ portfolio.github }}</p>
+<a href="{{ portfolio.github }}"
+target="_blank"
+class="btn btn-dark me-2">
+
+🐙 Visit GitHub
+
+</a>
 
 <h5>LinkedIn</h5>
-<p>{{ portfolio.linkedin }}</p>
+<a href="{{ portfolio.linkedin }}"
+target="_blank"
+class="btn btn-primary">
+
+💼 Visit LinkedIn
+
+</a>
+<hr>
+
+<h5>📞 Contact</h5>
+
+<p>
+Feel free to connect with me through GitHub and LinkedIn for collaborations, projects, and internship opportunities.
+</p>
 
 {% else %}
 
